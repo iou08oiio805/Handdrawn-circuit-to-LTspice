@@ -158,6 +158,11 @@ def run_masala_chai(image_path, output_dir, api_key):
     orig_dir = os.getcwd()
     orig_sys_path = list(sys.path)
 
+    # Resolve paths before os.chdir(masala_root) below, so a relative
+    # --output (or image path) still points where the user meant.
+    image_path = os.path.abspath(image_path)
+    output_dir = os.path.abspath(output_dir)
+
     try:
         masala_root = MASALA_ROOT
         print(f"  [masala] Root       : {masala_root}")
